@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "rewrites": [{
+      "source": "**",
+      "run": {
+        "serviceId": "locador-facil",
+        "region": "northamerica-south1"
+      }
+    }]
+  }
+}
