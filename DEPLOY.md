@@ -77,11 +77,11 @@ gcloud services enable cloudbuild.googleapis.com run.googleapis.com
 gcloud run deploy locador-facil \
   --source . \
   --platform managed \
-  --region southamerica-east1 \
+  --region us-central1 \
   --allow-unauthenticated \
-  --memory 512Mi \
+  --memory 256Mi \
   --cpu 1 \
-  --max-instances 10 \
+  --max-instances 1 \
   --port 8080
 ```
 

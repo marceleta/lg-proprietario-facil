@@ -2,7 +2,8 @@ import { Box, Container, Typography, Stack, Button, Paper } from '@mui/material'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, } from 'react-router-dom';
+import React from 'react';
 
 const ThankYouPage = () => {
   const navigate = useNavigate();
@@ -15,6 +16,18 @@ const ThankYouPage = () => {
   const whatsappMessage = encodeURIComponent(
     'Olá! Me cadastrei no Locador Fácil e gostaria de conversar sobre como gerencio meus aluguéis hoje.'
   );
+
+  // Google ads conversion tracking
+  React.useEffect(() => {
+    // Google Ads Conversion
+    if (typeof window.gtag === "function") {
+      window.gtag('event', 'conversion', {'send_to': 'AW-CONVERSION_ID/label'});
+    }
+    // Facebook Pixel Conversion
+    if (typeof window.fbq === "function") {
+      window.fbq('track', 'Lead');
+    }
+  },[]);
 
   return (
     <Box

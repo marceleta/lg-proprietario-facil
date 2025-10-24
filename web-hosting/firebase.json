@@ -4,7 +4,7 @@
       "source": "**",
       "run": {
         "serviceId": "locador-facil",
-        "region": "northamerica-south1"
+        "region": "us-central1"
       }
     }]
   }
