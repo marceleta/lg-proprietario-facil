@@ -29,27 +29,7 @@ const LandingPage = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  // Google Tag Manager
-  useEffect(() => {
-  // Google Tag (gtag.js)
-    if (!document.getElementById("gtag-js")) {
-      const script = document.createElement("script");
-      script.id = "gtag-js";
-      script.async = true;
-      script.src = "https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX";
-      document.head.appendChild(script);
-
-      const script2 = document.createElement("script");
-      script2.innerHTML = `
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-XXXXXXX');
-      `;
-      document.head.appendChild(script2);
-    }
-  }, []);
+ 
 
   const scrollToTop = () => {
     window.scrollTo({

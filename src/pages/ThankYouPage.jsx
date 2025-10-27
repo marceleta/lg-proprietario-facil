@@ -19,14 +19,14 @@ const ThankYouPage = () => {
 
   // Google ads conversion tracking
   React.useEffect(() => {
-    // Google Ads Conversion
-    if (typeof window.gtag === "function") {
-      window.gtag('event', 'conversion', {'send_to': 'AW-CONVERSION_ID/label'});
-    }
-    // Facebook Pixel Conversion
-    if (typeof window.fbq === "function") {
-      window.fbq('track', 'Lead');
-    }
+    // Push an event to dataLayer so GTM can handle the conversion tag.
+    // Configure a GTM trigger/tag that listens for event: 'lead' and fires your Google Ads conversion.
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'lead',
+      event_category: 'signup',
+      event_label: 'lead_form'
+    });
   },[]);
 
   return (
